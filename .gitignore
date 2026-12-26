@@ -1,0 +1,15 @@
+bin/
+obj/
+publish/
+dist/
+.vs/
+.vscode/
+*.user
+*.suo
+*.exe
+*.zip
+*.part
+*.log
+.env
+.env.*
+码头接收/

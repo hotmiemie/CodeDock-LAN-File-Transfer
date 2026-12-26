@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f7fc">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/dock.png">
+<title>码头 · 局域网文件互传</title>
+<style>
+:root{--ink:#15233d;--secondary:#61718b;--line:#e2e8f2;--blue:#245be6;--bg:#f4f7fc}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.5 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+svg{display:block;width:21px;height:21px;fill:none;stroke:currentcolor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+a,button{cursor:pointer;color:var(--blue);text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+main{max-width:630px;margin:auto;padding:26px 20px calc(38px + env(safe-area-inset-bottom))}
+header,.heading,.refresh,.main,li a,.badge,.up,.lock,.kind,.go,.search{display:flex;align-items:center}
+header{font-size:21px;font-weight:700;gap:10px;margin-bottom:32px}
+header img{width:40px;height:40px}
+.badge{margin-left:auto;gap:7px;padding:5px 10px;font-size:12px;letter-spacing:.4px;color:#117858;background:#def5eb;border-radius:20px;font-weight:600}
+.badge:before{content:'';width:7px;height:7px;border-radius:50%;background:#159b72}
+.heading{justify-content:space-between;gap:10px;margin-bottom:20px}
+h1{font-size:26px;line-height:1.36;margin:0;overflow-wrap:anywhere;font-weight:700}
+p{margin:6px 0 0;font-size:14px;color:var(--secondary);font-variant-numeric:tabular-nums}
+.refresh{flex:none;gap:6px;min-height:44px;padding:4px 4px 4px 10px;font-size:14px;font-weight:500}
+.refresh svg,.up svg{width:17px;height:17px}
+.up{width:max-content;margin:-12px 0 8px -4px;min-height:38px;font-size:14px}
+input,button{font:inherit;border:0;background:none;color:inherit;padding:0}
+input{outline:none;width:100%;min-width:0;font-size:16px}
+input::placeholder{color:#8493ab}
+.search{padding:0 14px;height:46px;margin-bottom:14px;gap:9px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--secondary)}
+.search svg{width:19px;height:19px}
+.search input{color:var(--ink);height:100%}
+.search:focus-within,.join input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #245be619}
+.panel{background:white;overflow:hidden;border-radius:20px;border:1px solid var(--line);box-shadow:0 4px 16px #102f6905}
+ul{margin:0;padding:0;list-style:none}
+li a{padding:16px;gap:13px;position:relative}
+li+li a:before{content:'';position:absolute;height:1px;background:#ecf0f6;top:0;left:16px;right:16px}
+li a:active{background:#f0f5ff}
+.kind,.go,.lock,.main{justify-content:center}
+.kind{flex:none;width:44px;height:48px;font-size:11px;font-family:Arial,"Microsoft YaHei",sans-serif;font-weight:bold;border-radius:11px}
+.kind svg{width:25px;height:25px}
+.desc{min-width:0;flex:1}
+bdi{display:block;overflow-wrap:anywhere;font-size:15px;line-height:1.45;font-weight:550;color:var(--ink)}
+small{display:block;margin-top:4px;color:var(--secondary);font-size:13px;font-variant-numeric:tabular-nums}
+.go{width:28px;flex:none}
+#empty{color:var(--secondary);text-align:center;padding:45px 16px;font-size:14px}
+.main{width:100%;gap:8px;min-height:52px;margin-top:18px;background:var(--blue);color:#fff;font-size:16px;font-weight:600;border-radius:15px;box-shadow:0 5px 13px #245be621}
+.main:active{background:#1249ce}
+footer{margin:22px 0 4px;font-size:13px;color:var(--secondary);text-align:center}
+.join{text-align:center;margin:10vh auto 0;max-width:420px;padding:34px 22px 26px}
+.join h1{font-size:24px}
+.lock{margin:0 auto 18px;height:60px;width:60px;color:var(--blue);background:#edf3ff;border-radius:19px}
+.lock svg{width:30px;height:30px}
+.join input{margin-top:24px;height:62px;border-radius:12px;border:1px solid #ccd7e9;background:#f8faff;text-align:center;letter-spacing:.32em;padding-left:.32em;font-weight:600;font-size:27px;font-variant-numeric:tabular-nums}
+[role=alert]:not(:empty){font-size:13px;margin:12px 0;color:#be3232}
+[hidden]{display:none!important}
+.send{padding:16px;margin:-7px 0 26px;border-color:#d4e1fc}
+.sendhead,#buttons,.transfer,.uploadico{display:flex;align-items:center;gap:11px}
+.uploadico{background:#eaf1ff;color:var(--blue);border-radius:13px;justify-content:center;width:43px;height:46px;flex:none}
+.send strong{font-size:17px}
+.send small{font-size:12px;margin-top:2px}
+.send button{min-height:42px;padding:8px 13px;font-size:14px;flex:none;background:var(--blue);color:white;font-weight:600;border-radius:11px}
+.send button:disabled{opacity:.55}
+#queue{max-height:38vh;overflow:auto;margin-top:12px}
+.transfer{border-top:1px solid #edf1f8;padding:11px 2px;align-items:baseline}
+.transfer bdi{font-size:14px}
+.transfer span.state{max-width:48%;text-align:right;color:var(--secondary);overflow-wrap:anywhere;font-size:12px}
+.transfer.done span.state{color:#11875c}
+.transfer.error span.state{color:#be3232}
+#report{margin:8px 0;font-size:13px;color:var(--secondary)}
+#buttons{margin-top:12px}
+#send{flex:1}
+#cancel{background:#edf3ff;color:var(--blue);min-width:78px}
+progress{display:block;appearance:none;width:100%;height:5px;margin:7px 0 0;border:0;accent-color:var(--blue);background:#e9eff9;border-radius:4px;overflow:hidden}
+progress::-webkit-progress-bar{background:#e9eff9}
+progress::-webkit-progress-value{background:var(--blue)}
+@media(max-width:375px){.send{padding:13px}.sendhead{gap:8px}.uploadico{display:none}}
+@media(max-width:360px){main{padding:18px 12px}li a{padding:14px 12px;gap:10px}.join{padding:28px 14px}}
+@media(hover:hover){li a:hover{background:#f5f8ff}.main:hover{background:#1c4fcc}}
+</style></head>
+<body><main>
+<header><img src="/dock.png" width="40" height="40" alt="">码头<span class="badge"><!--badge--></span></header>
+<!--body-->
+</main>
+<script>
+const input=document.getElementById('q');
+if(input){
+ const rows=Array.from(document.querySelectorAll('li')).map(row=>[row,row.querySelector('bdi').textContent.toLowerCase()]);
+ function filter(){
+   let found=0, term=input.value.toLowerCase().trim();
+   for(const [row,name] of rows){row.hidden=!name.includes(term);if(!row.hidden)found++}
+   document.getElementById('empty').hidden=found>0;
+   const zip=document.querySelector('.zip'); if(zip) zip.style.display=term?'none':'';
+ }
+ input.addEventListener('input',filter);
+ window.addEventListener('pageshow',filter);
+}
+const panel=document.querySelector('.send');
+if(panel){
+ const el=id=>document.getElementById(id);
+ const picker=el('files'),pick=el('pick'),batch=el('batch'),queue=el('queue'),send=el('send'),cancel=el('cancel');
+ let jobs=[],busy=false,cancelled=false,request=null;
+ const size=n=>n>=1073741824?(n/1073741824).toFixed(2)+' GB':n>=1048576?(n/1048576).toFixed(1)+' MB':n>=1024?Math.round(n/1024)+' KB':n+' B';
+ const make=(tag,klass,text)=>{const a=document.createElement(tag);a.className=klass;a.textContent=text;return a};
+ const show=(j,state,label)=>{
+   j.state=state;j.node.className='transfer '+state;j.label.textContent=label;
+   j.bar.hidden=state!=='live';
+ };
+ function clear(){
+   jobs=[];picker.value='';queue.textContent='';batch.hidden=true;
+   el('summary').textContent='照片、视频、文档均可多选';
+   el('report').textContent='';send.hidden=false;send.textContent='开始发送';cancel.textContent='清空';
+ }
+ pick.onclick=()=>{if(!busy)picker.click()};
+ picker.onchange=()=>{
+   const list=Array.from(picker.files);
+   if(busy||!list.length)return;
+   clear();
+   let total=0;
+   for(const file of list){
+     total+=file.size;
+     const node=make('div','transfer',''),desc=make('div','desc',''),name=make('bdi','',file.name);
+     const bar=document.createElement('progress');bar.max=100;bar.value=0;bar.hidden=true;
+     const label=make('span','state',size(file.size));
+     desc.append(name,bar);node.append(desc,label);queue.append(node);
+     jobs.push({file,node,name,label,bar,state:'ready'});
+   }
+   batch.hidden=false;queue.scrollTop=0;
+   el('summary').textContent=list.length+' 个文件 · '+size(total);
+   send.textContent='发送 '+list.length+' 个文件';
+ };
+ function transfer(j){
+   return new Promise(resolve=>{
+     const xhr=new XMLHttpRequest();request=xhr;
+     const fail=reason=>{show(j,'error',reason);resolve()};
+     try{
+       xhr.open('POST',panel.dataset.endpoint,true);
+       xhr.setRequestHeader('Content-Type','application/octet-stream');
+       xhr.setRequestHeader('X-Dock-Name',encodeURIComponent(j.file.name));
+       j.bar.value=0;show(j,'live','0%');
+       queue.scrollTop=Math.max(0,queue.scrollTop+j.node.getBoundingClientRect().top-queue.getBoundingClientRect().top-8);
+       const start=performance.now();
+       xhr.upload.onprogress=e=>{
+         if(!e.lengthComputable||j.state!=='live')return;
+         j.bar.value=Math.min(100,100*e.loaded/Math.max(1,e.total));
+         const elapsed=(performance.now()-start)/1000;
+         j.label.textContent=e.loaded===e.total?'保存中…':Math.floor(j.bar.value)+'%'+(elapsed>0.6?' · '+size(e.loaded/elapsed)+'/s':'');
+       };
+       xhr.onload=()=>{
+          if(xhr.status===201){
+             j.name.textContent=xhr.responseText;
+             show(j,'done','已保存');resolve();
+          }else if(xhr.status===404||xhr.status===405)fail('链接已失效，请重新扫码');
+          else fail((xhr.getResponseHeader('Content-Type')||'').startsWith('text/plain')&&xhr.responseText?xhr.responseText:'发送失败，请重试');
+       };
+       xhr.onerror=()=>fail('连接中断，请重试');
+       xhr.onabort=()=>fail('已取消');
+       xhr.send(j.file);
+     }catch(e){fail('无法读取，请重新选择')}
+   });
+ }
+ cancel.onclick=()=>{
+   if(!busy){clear();return}
+   cancelled=true;
+   if(request)request.abort();
+ };
+ send.onclick=async()=>{
+   if(busy)return;
+   busy=true;cancelled=false;pick.disabled=true;send.disabled=true;cancel.textContent='取消发送';
+   const pending=jobs.filter(j=>j.state!=='done');
+   for(const [i,j] of pending.entries()){
+     if(cancelled)break;
+     send.textContent='发送中 '+(i+1)+' / '+pending.length;
+     el('report').textContent='请保持页面打开';
+     await transfer(j);request=null;
+   }
+   const done=jobs.filter(j=>j.state==='done').length;
+   busy=false;pick.disabled=false;send.disabled=false;cancel.textContent='清空';
+   send.hidden=done===jobs.length;
+   send.textContent='重试未完成的文件';
+   el('report').textContent=send.hidden?'全部发送成功，电脑已保存 '+done+' 个文件。':'已保存 '+done+' 个，未完成 '+(jobs.length-done)+' 个。';
+   if(send.hidden)cancel.textContent='完成';
+ };
+ window.addEventListener('beforeunload',e=>{if(busy){e.preventDefault();e.returnValue=''}});
+ document.addEventListener('click',e=>{
+   if(busy&&e.target.closest('a:not([download])')){e.preventDefault();el('report').textContent='发送中，请稍后再刷新或切换文件夹。'}
+ });
+}
+</script></body></html>

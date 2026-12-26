@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>false</SelfContained>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>CodeDock.ico</ApplicationIcon>
+    <AssemblyName>码头</AssemblyName>
+    <Product>码头</Product>
+    <RootNamespace>CodeDock</RootNamespace>
+    <AssemblyTitle>码头 · 局域网文件互传</AssemblyTitle>
+    <DebugType>none</DebugType>
+    <Version>1.1.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="QRCoder" Version="1.10.0" />
+    <EmbeddedResource Include="QRCoder.LICENSE.txt" LogicalName="QRCoder.LICENSE.txt" />
+    <EmbeddedResource Include="Mobile.html" LogicalName="Mobile.html" />
+    <Resource Include="Dock.png" />
+    <EmbeddedResource Include="Dock.png" LogicalName="Dock.png" />
+    <EmbeddedResource Include="CodeDock.ico" LogicalName="CodeDock.ico" />
+  </ItemGroup>
+</Project>
