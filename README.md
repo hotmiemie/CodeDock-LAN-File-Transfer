@@ -1,14 +1,14 @@
 <p align="center"><img src="Dock.png" width="84" alt="码头"></p>
-<h1 align="center">码头 · CodeDock</h1>
+<h1 align="center">码头 CodeDock · 手机与电脑局域网文件互传</h1>
 <p align="center">在同一个局域网里，用手机浏览器和 Windows 电脑互传文件。</p>
-<p align="center"><a href="https://github.com/hotmiemie/CodeDock/releases/latest"><strong>下载 Windows 版</strong></a>　·　<a href="使用说明.txt">使用说明</a>　·　<a href="#从源码构建">从源码构建</a></p>
+<p align="center"><a href="https://github.com/hotmiemie/CodeDock-LAN-File-Transfer/releases/latest"><strong>下载 Windows 版</strong></a>　·　<a href="使用说明.txt">使用说明</a>　·　<a href="#从源码构建">从源码构建</a></p>
 
 ## 选择版本
 
 | Windows x64 | 适用场景 |
 | --- | --- |
-| [便携版 · Portable](https://github.com/hotmiemie/CodeDock/releases/latest/download/CodeDock-win-x64-portable.zip) | 自带 .NET 运行环境。第一次用建议选这个版本。 |
-| [轻量版 · Lite](https://github.com/hotmiemie/CodeDock/releases/latest/download/CodeDock-win-x64-lite.zip) | 电脑已安装 [.NET 10 桌面运行时和 ASP.NET Core 10 运行时](https://dotnet.microsoft.com/download/dotnet/10.0) 时选用。 |
+| [便携版 · Portable](https://github.com/hotmiemie/CodeDock-LAN-File-Transfer/releases/latest/download/CodeDock-win-x64-portable.zip) | 自带 .NET 运行环境。第一次用建议选这个版本。 |
+| [轻量版 · Lite](https://github.com/hotmiemie/CodeDock-LAN-File-Transfer/releases/latest/download/CodeDock-win-x64-lite.zip) | 电脑已安装 [.NET 10 桌面运行时和 ASP.NET Core 10 运行时](https://dotnet.microsoft.com/download/dotnet/10.0) 时选用。 |
 
 两个版本功能相同。解压到有写入权限的文件夹，双击 **码头.exe**。手机端直接使用浏览器。
 
